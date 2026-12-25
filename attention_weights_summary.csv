@@ -1,0 +1,6 @@
+scenario,attn_clinical,attn_mri,attn_csf
+clinical_only,1.0,0.0,0.0
+drop_clinical,0.0054,0.7196,0.275
+drop_csf,0.6434,0.3566,0.0
+drop_mri,0.8019,0.0,0.1981
+observed_modalities,0.554,0.3018,0.1442
