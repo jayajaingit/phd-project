@@ -1,18 +1,20 @@
-# Objective 3: Interpretability (Predictive Associations & Attention Weights)
+# Objective 4: Baseline Benchmarking & Robustness Evaluation
 
 ## Overview
-This folder contains all results and visualizations for **Objective 3**:
-1. **Modality-Level Interpretability (`ag_tam_dnn_attention_weights.png`, `attention_weights_summary.csv`):**
-   - Shows how **AG-TAM-DNN** dynamically shifts attention weights across Clinical, Structural MRI, and CSF modalities when inputs are missing (e.g., when CSF is dropped, Clinical rises from 0.554 to 0.643 and MRI rises from 0.302 to 0.357).
-2. **Feature-Level Interpretability (`objective3_feature_importance.png`, `feature_importance_summary.csv`):**
-   - Permutation importance on held-out test splits (5-seed mean).
-   - **Top Conversion Risk features (AUC drop):** `CDRSB_bl`, `ADAS13_bl`, `MMSE_bl`, `ABETA_bl`, `FAQ_bl`.
-   - **Top MMSE Decline Slope features (MAE increase):** `ADAS13_bl`, `Vent_ICV_bl`, `MMSE_bl`, `PTAU_bl`, `APOE4`.
-
-*Note: These results represent **predictive associations**, not causal biological drivers.*
+This folder contains all results and visualizations for **Objective 4**:
+1. **AG-TAM-DNN vs Traditional Baselines (`objective4_model_comparison.png`, `baseline_benchmark_summary.csv`):**
+   - Evaluated across 5 participant-level (`RID`) held-out splits on ADNI MCI (`n = 1,143` participants with valid outcomes).
+   - **AG-TAM-DNN (Proposed):** C-index = 0.8383 ± 0.0285 | MMSE MAE = 0.8063 ± 0.0871
+   - **Flat-DNN:** C-index = 0.8440 ± 0.0225 | MMSE MAE = 0.7816 ± 0.1037
+   - **HistGBDT (Native NaN):** C-index = 0.8281 ± 0.0246 | MMSE MAE = 0.8174 ± 0.0804
+   - **Random Forest (Imputed):** MMSE MAE = 0.8221 ± 0.0770
+   - **Ridge Regression (Linear):** MMSE MAE = 0.8120 ± 0.0837
+2. **Tier-Dropout Robustness (`ag_tam_dnn_performance.png`, `metrics_mean_std.csv`, `metrics_by_split.csv`):**
+   - Performance of AG-TAM-DNN vs Flat-DNN across `observed_modalities`, `drop_csf`, `drop_mri`, `clinical_only`, and `drop_clinical`.
 
 ## Files Included
-- `attention_weights_summary.csv`
-- `feature_importance_summary.csv`
-- `ag_tam_dnn_attention_weights.png`
-- `objective3_feature_importance.png`
+- `baseline_benchmark_summary.csv`
+- `metrics_mean_std.csv`
+- `metrics_by_split.csv`
+- `ag_tam_dnn_performance.png`
+- `objective4_model_comparison.png`

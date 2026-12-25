@@ -1,0 +1,6 @@
+,conversion_c_index,conversion_c_index,mmse_mae,mmse_mae
+,mean,std,mean,std
+model,,,,
+HistGBDT (Native NaN),0.8281,0.0246,0.8174,0.0804
+Random Forest (Imputed),,,0.8221,0.077
+Ridge Regression (Linear),,,0.812,0.0837

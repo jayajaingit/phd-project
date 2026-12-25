@@ -1,0 +1,13 @@
+,,conversion_c_index,conversion_c_index,mmse_mae,mmse_mae
+,,mean,std,mean,std
+model,scenario,,,,
+AG-TAM-DNN,clinical_only,0.8293,0.0277,0.8293,0.1115
+AG-TAM-DNN,drop_clinical,0.7314,0.0401,0.8713,0.08
+AG-TAM-DNN,drop_csf,0.8348,0.0279,0.7995,0.0841
+AG-TAM-DNN,drop_mri,0.8282,0.0253,0.8351,0.1117
+AG-TAM-DNN,observed_modalities,0.8383,0.0285,0.8063,0.0871
+Flat-DNN,clinical_only,0.83,0.0202,0.8236,0.0975
+Flat-DNN,drop_clinical,0.7337,0.0454,0.8728,0.098
+Flat-DNN,drop_csf,0.8376,0.0189,0.7813,0.0941
+Flat-DNN,drop_mri,0.8334,0.0184,0.8233,0.1059
+Flat-DNN,observed_modalities,0.844,0.0225,0.7816,0.1037
